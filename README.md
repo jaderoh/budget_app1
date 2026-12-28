@@ -62,13 +62,13 @@ UTF-8(BOM 허용), 첫 줄은 헤더입니다.
     2026-12-25,expense,food,8000,점심,"회사,외식"
 
 ## 구조
-| 모듈 | 책임 |
-|---|---|
-| cli.py | 명령 해석, 입력, 출력 |
-| services.py | BudgetService: 업무 규칙, CSV |
-| repository.py | TransactionRepository, CategoryStore, BudgetStore |
-| models.py | Transaction(dataclass), 입력 검증 |
-| decorators.py | `@handle_errors`: 예외 처리와 종료 코드 (cli.run에 적용) |
+| 모듈 | 계층 | 책임 | 담당 | 
+|---|---|---|---| 
+| cli.py | CLI | 명령 해석, 입력, 출력 | 입력받고 출력하기 |
+| services.py | 서비스 | BudgetService: 업무 규칙, CSV | 검색, 요약 같은 규칙 |
+| repository.py | 저장소 | TransactionRepository, CategoryStore, BudgetStore | 파일 읽고 쓰기 |
+| models.py | 모델 | Transaction(dataclass), 입력 검증 | 데이터 모양과 검증 |
+| decorators.py | 데코레이터 | `@handle_errors`: 예외 처리와 종료 코드 (cli.run에 적용) | _ |
 
 ## 설계 메모
 거래 파일은 날짜순으로 정렬해 저장합니다. list/search는 제너레이터로 파일을 끝에서부터 블록 단위로 읽어, 전체를 메모리에 올리지 않고 최신순으로 출력합니다. 추가/수정/삭제는 임시 파일에 스트리밍으로 다시 쓴 뒤 `os.replace`로 원자적으로 교체합니다. 저장 파일을 직접 편집할 때는 날짜순을 유지해야 합니다.
