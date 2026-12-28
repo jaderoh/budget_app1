@@ -5,28 +5,28 @@ Python 3.10 이상, 표준 라이브러리만 사용합니다.
 ## 실행 방법
 `budget_app` 폴더가 있는 위치에서 실행합니다.
 
-    python -m budget_app <command> [options]
-    python -m budget_app -help
-    python -m budget_app search -help
+    py -m budget_app <command> [options]
+    py -m budget_app -help
+    py -m budget_app search -help
 
 옵션은 `-month` 형식이며 `--month`도 허용합니다. 금액은 원 단위 정수입니다.
 
 ## 주요 명령 예시
 
-    python -m budget_app add
-    python -m budget_app list -limit 5
-    python -m budget_app search -from 2026-12-01 -to 2026-12-31 -category food -type expense -q 점심 -tag 회사
-    python -m budget_app summary -month 2026-12 -top 3
-    python -m budget_app budget set -month 2026-12 -amount 500000
-    python -m budget_app budget list -month 2026-12
-    python -m budget_app category list
-    python -m budget_app category add cafe
-    python -m budget_app category remove cafe -replace food
-    python -m budget_app update -id <id> -amount 9000 -memo "저녁"
-    python -m budget_app delete -id <id>
-    python -m budget_app import -from input.csv
-    python -m budget_app export -out out.csv -month 2026-12
-    python -m budget_app export -out out.csv -from 2026-12-01 -to 2026-12-15
+    py -m budget_app add
+    py -m budget_app list -limit 5
+    py -m budget_app search -from 2026-12-01 -to 2026-12-31 -category food -type expense -q 점심 -tag 회사
+    py -m budget_app summary -month 2026-12 -top 3
+    py -m budget_app budget set -month 2026-12 -amount 500000
+    py -m budget_app budget list -month 2026-12
+    py -m budget_app category list
+    py -m budget_app category add cafe
+    py -m budget_app category remove cafe -replace food
+    py -m budget_app update -id <id> -amount 9000 -memo "저녁"
+    py -m budget_app delete -id <id>
+    py -m budget_app import -from input.csv
+    py -m budget_app export -out out.csv -month 2026-12
+    py -m budget_app export -out out.csv -from 2026-12-01 -to 2026-12-15
 
 ## 동작 규칙
 - **update는 옵션 방식으로 고정**합니다. 지정한 항목만 바뀌며, `-memo ""`, `-tags ""`는 값을 지웁니다.
