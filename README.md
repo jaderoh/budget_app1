@@ -15,7 +15,7 @@ Python 3.10 이상, 표준 라이브러리만 사용합니다.
 
     py -m budget_app add
     py -m budget_app list -limit 5
-    py -m budget_app search -from 2026-12-01 -to 2026-12-31 -category food -type expense -q 점심 -tag 회사
+    py -m budget_app search -from 2026-12-01 -to 2026-12-31 -category food -q 점심 -tag 회사
     py -m budget_app summary -month 2026-12 -top 3
     py -m budget_app budget set -month 2026-12 -amount 500000
     py -m budget_app budget list -month 2026-12
