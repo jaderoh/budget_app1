@@ -72,3 +72,7 @@ UTF-8(BOM 허용), 첫 줄은 헤더입니다.
 
 ## 설계 메모
 거래 파일은 날짜순으로 정렬해 저장합니다. list/search는 제너레이터로 파일을 끝에서부터 블록 단위로 읽어, 전체를 메모리에 올리지 않고 최신순으로 출력합니다. 추가/수정/삭제는 임시 파일에 스트리밍으로 다시 쓴 뒤 `os.replace`로 원자적으로 교체합니다. 저장 파일을 직접 편집할 때는 날짜순을 유지해야 합니다.
+
+## 실행 증거
+<img width="602" height="524" alt="image" src="https://github.com/user-attachments/assets/e7b093b2-b50e-4ba0-9b76-4aeabef3f208" />
+
